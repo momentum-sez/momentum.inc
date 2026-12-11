@@ -2384,6 +2384,61 @@
     height: 14px;
 }
 
+/* LinkedIn chips on team cards: square bevelled tiles, embossed by light top-left and dark bottom-right edges (11 Dec 2026) */
+.team-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin-top: var(--space-3);
+}
+
+.team-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+    background: var(--paper-dim);
+    border: 1px solid;
+    border-color: var(--paper) var(--ink-whisper) var(--ink-whisper) var(--paper);
+    outline: 1px solid var(--ink-hint);
+    color: var(--ink-muted);
+    font-family: var(--font-caption);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.team-chip:hover {
+    color: var(--ink);
+    background: var(--paper-hover);
+}
+
+.team-chip:active {
+    border-color: var(--ink-whisper) var(--paper) var(--paper) var(--ink-whisper);
+}
+
+.team-chip:focus-visible {
+    outline: 2px solid var(--ink-muted);
+    outline-offset: 2px;
+}
+
+.team-chip-glyph {
+    width: 12px;
+    height: 12px;
+    flex: none;
+}
+
+@media (max-width: 640px) {
+    .team-chip { min-height: 44px; padding: 0 12px 0 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-chip { transition: none; }
+}
+
 /* Institutional context */
 .team-context-section {
     padding: var(--space-10) 0;
